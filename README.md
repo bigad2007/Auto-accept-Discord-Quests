@@ -1,213 +1,197 @@
-# 디스코드 퀘스트 자동화 완벽 매뉴얼 / Discord Quests Automation Manual
+<div align="center">
 
-> **[저작권 및 공식 채널 안내 / Copyright & Notice]**
-> - **저작권자 / Author**: 비가드 (Bigad)
-> - **무단 배포 및 2차 수정 금지** (Unauthorized redistribution and modification strictly prohibited)
-> - **공식 유튜브 채널 / Official Channel**: [https://www.youtube.com/@Bigad2007](https://www.youtube.com/@Bigad2007)
+<img src="https://capsule-render.vercel.app/api?type=rect&height=150&color=0:000000,50:0d0221,100:000000&text=ORION&fontSize=64&fontColor=00F5D4&desc=Discord%20Quest%20Auto%20Runner%20%C2%B7%20v4.11.5&descAlignY=73&descSize=15&stroke=9B5DE5&strokeWidth=1" alt="ORION" width="100%" />
 
----
+# 🎯 Orion — Discord Quest Auto Runner
 
-## 📌 빠른 이동 목차 (Quick Navigation)
+**디스코드 퀘스트를 골라서, 동영상 시청·게임 플레이·스트리밍·도전과제까지 자동으로 진행합니다.**
 
-- [🇰🇷 한국어 매뉴얼](#-한국어-매뉴얼-korean-guide)
-  - [1. 웹사이트 vs 데스크톱 앱 차이 한눈에 보기](#1-웹사이트-vs-데스크톱-앱-차이-한눈에-보기)
-  - [2. 필수 사전 작업: 콘솔 붙여넣기 잠금 해제](#2-필수-사전-작업-콘솔-붙여넣기-잠금-해제-allow-pasting)
-  - [3. [웹사이트 전용] 동영상 퀘스트 완료 가이드](#3-웹사이트-전용-동영상-퀘스트-완료-가이드-웹-브라우저)
-  - [4. [데스크톱 앱 전용] 게임 플레이 포함 모든 퀘스트 완료 가이드](#4-데스크톱-앱-전용-게임-플레이-포함-모든-퀘스트-완료-가이드-설치형-앱)
-  - [5. 대시보드 조작법 및 단축키](#5-대시보드-조작법-및-단축키)
-  - [6. 소요 시간 및 24시간 갱신 주기 안내](#6-소요-시간-및-24시간-갱신-주기-안내)
-- [🇺🇸 English Guide](#-english-guide-영어-매뉴얼)
-  - [1. Comparison: Web Browser vs Desktop App](#1-comparison-web-browser-vs-desktop-app)
-  - [2. Prerequisite: Unlock Console Pasting](#2-prerequisite-unlock-console-pasting-allow-pasting)
-  - [3. [Web Browser Only] Video Quests Guide](#3-web-browser-only-video-quests-guide)
-  - [4. [Desktop App Only] All Quests (Game Play & Stream) Guide](#4-desktop-app-only-all-quests-game-play--stream-guide)
-  - [5. Controls & Shortcuts](#5-controls--shortcuts)
-  - [6. Duration & 24-Hour Reset Cycle](#6-duration--24-hour-reset-cycle)
+<img src="https://img.shields.io/badge/JavaScript-00F5D4?style=for-the-badge&logo=javascript&logoColor=000000" alt="JavaScript" />
+<img src="https://img.shields.io/badge/Discord_Desktop-9B5DE5?style=for-the-badge&logo=discord&logoColor=000000" alt="Discord Desktop" />
+<img src="https://img.shields.io/badge/버전-v4.11.5-00F5D4?style=for-the-badge&labelColor=000000" alt="v4.11.5" />
+<img src="https://img.shields.io/badge/용도-교육·연구-9B5DE5?style=for-the-badge&labelColor=000000" alt="Educational" />
+
+</div>
 
 ---
 
-## 🇰🇷 한국어 매뉴얼 (Korean Guide)
+## ✨ 핵심 기능
 
-### 1. 웹사이트 vs 데스크톱 앱 차이 한눈에 보기
-
-디스코드는 브라우저(웹사이트)와 설치형 프로그램(앱)의 권한 구조가 완전히 다릅니다.
-
-| 항목 | 🌐 웹사이트 (Chrome, Safari, Edge 등) | 💻 데스크톱 앱 (Mac / Windows 설치형) |
-| :--- | :--- | :--- |
-| **완료 가능한 퀘스트** | • **동영상 시청 퀘스트** (`WATCH_VIDEO`) | • **모든 퀘스트 지원** (동영상 + 게임 플레이 + 스트리밍) |
-| **진행 불가 퀘스트** | • **게임 15분 플레이** (`GAME`)<br>• **화면 공유 방송** (`STREAM`) | **없음 (모두 정상 작동)** |
-| **차이가 나는 이유** | 브라우저 보안 정책상 컴퓨터 내부에서 어떤 프로그램이 실행 중인지 읽을 수 없습니다. | 디스코드 자체 모듈(`DiscordNative`)을 제어하여 실제 게임이 켜진 것처럼 신호를 보낼 수 있습니다. |
-| **추천 사용 대상** | 설치 없이 트레일러/영상 퀘스트만 10초 만에 끝내고 싶을 때 | 파이어폭스, 엔드필드 등 대형 게임 플레이 퀘스트를 깨야 할 때 |
-
----
-
-### 2. 필수 사전 작업: 콘솔 붙여넣기 잠금 해제 (`allow pasting`)
-
-디스코드 콘솔창에 코드를 붙여넣으려고 할 때 **빨간색 경고문이 뜨며 작성이 안 되는 경우**, 아래 순서대로 보안 잠금을 풀어주어야 합니다.
-
-1. 개발자 도구의 **[Console]** 창 맨 아래 텍스트 입력 줄(`>`)을 마우스로 클릭합니다.
-2. 따옴표 없이 아래 명령어를 그대로 타이핑합니다:
-   ```text
-   allow pasting
-   ```
-3. 키보드 **Enter**를 누릅니다.
-4. 이제 차단이 풀리며 스크립트 코드를 자유롭게 붙여넣기(`Cmd + V` 또는 `Ctrl + V`)할 수 있습니다.
+| 기능 | 설명 |
+|---|---|
+| 🖥️ 전용 UI 패널 | 디스코드 화면 위에 뜨는 상태 패널 + 로그 콘솔(최대 60줄) + 진행률 |
+| ✅ 퀘스트 선택 | 자동화 가능한 퀘스트만 골라 체크박스로 선택, 유형 필터 지원 |
+| 🎬 4가지 작업 자동화 | 동영상 시청 · 게임 플레이 · 스트리밍 · 도전과제 유형을 각각 처리 |
+| 🎮 프로세스 위장 | 디스코드 메모리의 게임 목록을 패치해 "실행 중"으로 보이게 함 |
+| 🚦 요청 큐 | 요청을 직렬화하고 429(요청 제한)에는 지수 백오프로 재시도 |
+| 🛡️ 안전장치 | 작업당 최대 25분, 연속 실패 5회, 하트비트 응답 90초 한도에서 중단 |
+| 🔊 사운드 알림 | Web Audio로 진행·완료 알림음 (선택) |
 
 ---
 
-### 3. [웹사이트 전용] 동영상 퀘스트 완료 가이드 (웹 브라우저)
+## 🧠 작동 원리
 
-> **안내**: 웹사이트에서는 메이플스토리, 멜론 샌드박스 등 **동영상 시청 퀘스트만 진행**됩니다. (게임 플레이 퀘스트는 자동으로 건너뜁니다.)
+이 스크립트는 **디스코드 데스크톱 앱의 개발자 도구**에서 실행됩니다. 브라우저 버전이 아니라 데스크톱 앱이어야 하는 이유는, 내부 모듈(`QuestStore`, `RunStore`, `API`)과 프로세스 목록에 접근해야 하기 때문입니다.
 
-1. **웹 브라우저 열기**: 크롬 또는 사파리로 [디스코드 웹사이트](https://discord.com/app)에 접속하여 로그인합니다.
-2. **개발자 도구 실행**: 키보드 단축키를 누릅니다.
-   - Mac: `Option + Command + I`
-   - Windows: `F12` 또는 `Ctrl + Shift + I`
-3. **콘솔 탭 이동**: 상단 메뉴 중 **[Console]** 탭을 클릭합니다.
-4. **잠금 확인**: 붙여넣기가 안 될 경우 위의 [2번 항목](#2-필수-사전-작업-콘솔-붙여넣기-잠금-해제-allow-pasting)을 참고해 `allow pasting`을 입력합니다.
-5. **스크립트 붙여넣기**: 저장소 상단의 `Auto-accept Discord quests(korea).js` 파일에 들어있는 전체 코드를 복사한 뒤 콘솔창에 붙여넣고 **Enter**를 누릅니다.
-6. **언어 선택**: 화면 중앙 팝업에서 **[한국어]** 버튼을 클릭합니다.
-7. **퀘스트 진행**: 대시보드가 뜨면 영상 퀘스트가 체크되어 있는지 확인하고 **[시작]**을 누릅니다. 몇 초 만에 완료됩니다.
+```mermaid
+flowchart TD
+    A["스크립트 실행<br/>동의 모달 표시"] --> B{"사용 권한 동의?"}
+    B -->|"거부 · 시간 초과"| Z["종료"]
+    B -->|"승인"| C["내부 모듈 탐색<br/>QuestStore · RunStore · API · Router"]
+    C -->|"실패"| Z2["디스코드 데스크톱 앱이 필요하다는 안내"]
+    C --> D["사용 가능한 퀘스트 수집"]
+    D --> E["만료 · 직접 플레이 필요 퀘스트 제외"]
+    E --> F["퀘스트 선택 UI 표시"]
+    F --> G["선택된 퀘스트를 작업 큐에 넣기"]
+    G --> H["작업 1건 시작"]
+    H --> I["Enroll 요청<br/>POST /quests/:id/enroll"]
+    I --> J{"작업 유형"}
+    J -->|"동영상"| K["video-progress 요청 반복"]
+    J -->|"게임"| L["RunStore 패치로 가짜 게임 프로세스 등록"]
+    J -->|"스트리밍"| L
+    J -->|"도전과제"| M["스트림 키로 heartbeat 반복"]
+    L --> N["heartbeat 요청 반복<br/>진행도 수신"]
+    K --> O{"목표 달성?"}
+    M --> O
+    N --> O
+    O -->|"아니오"| P{"제한 시간 · 실패 한도 초과?"}
+    P -->|"아니오"| N
+    P -->|"예"| Q["실패 처리 · RunStore 원복"]
+    O -->|"예"| R["terminal heartbeat 전송<br/>프로세스 정리"]
+    R --> S{"자동 수령 켜짐?"}
+    S -->|"예"| T["POST /quests/:id/claim-reward"]
+    S -->|"아니오"| U["수령 버튼 표시 · 대기"]
+    T --> V["다음 작업으로"]
+    U --> V
+```
 
----
+### 작업 유형별 처리 방식
 
-### 4. [데스크톱 앱 전용] 게임 플레이 포함 모든 퀘스트 완료 가이드 (설치형 앱)
+| 유형 | 서버에 보내는 요청 | 설명 |
+|---|---|---|
+| `WATCH_VIDEO` | `POST /quests/:id/video-progress` | 타임스탬프를 진행시키며 시청 기록 전송 |
+| `PLAY_ON_DESKTOP` | `POST /quests/:id/heartbeat` + RunStore 패치 | **가짜 게임 프로세스**를 메모리에 등록해 실행 중인 것처럼 보이게 하고, 하트비트를 반복 |
+| `STREAM_ON_DESKTOP` | 같음 | 스트리밍용 키로 같은 방식 진행 |
+| `ACHIEVEMENT_IN_ACTIVITY` | `POST /quests/:id/heartbeat` (stream_key) | 도전과제 진행도를 서버 응답에서 읽어 목표까지 반복 |
 
-> **안내**: 파이어폭스 15분 사용, 엔드필드 15분 플레이 등 **PC 전용 게임 퀘스트까지 전부 완료**하려면 반드시 이 방식으로 진행해야 합니다.
+### RunStore 패치가 하는 일
 
-#### 1단계: Mac 데스크톱 앱 개발자 도구 활성화 (최초 1회만 진행)
-디스코드 데스크톱 앱은 기본적으로 콘솔 단축키가 꺼져 있으므로 설정 파일을 열어주어야 합니다.
-1. `Cmd + Space`를 눌러 **터미널(Terminal)**을 검색해 실행합니다.
-2. 아래 명령어를 그대로 복사하여 터미널에 붙여넣고 **Enter**를 누릅니다:
-   ```bash
-   mkdir -p ~/Library/Application\ Support/discord && echo '{"DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOU_ARE_DOING": true}' > ~/Library/Application\ Support/discord/settings.json
-   ```
-3. 현재 켜져 있는 **디스코드 데스크톱 앱을 완전히 종료(Cmd + Q)한 뒤 다시 실행**합니다.
+디스코드는 게임이 실행 중인지 로컬 프로세스 목록으로 판단합니다. 스크립트는 그 목록을 돌려주는 함수들을 감싸서, **자기가 만든 가짜 항목을 배열에 끼워 넣습니다.**
 
-#### 2단계: 스크립트 실행 및 퀘스트 올클리어
-1. **디스코드 앱 클릭**: 디스코드 화면 아무 곳이나 클릭해 활성화합니다.
-2. **개발자 도구 열기**: `Option + Command + I` 단축키를 누르면 우측에 개발자 도구가 나타납니다.
-3. **콘솔 이동**: 상단에서 **[Console]** 탭을 클릭합니다.
-4. **입력 잠금 해제**: 빨간 경고창이 뜨면 `allow pasting` 입력 후 Enter를 누릅니다.
-5. **코드 실행**: 저장소에 있는 `Auto-accept Discord quests(korea).js` 파일의 코드를 복사하여 붙여넣고 Enter를 칩니다. (다중 게임 감지가 필요한 경우 `multi-game-presence.js` 활용)
-6. **언어 선택**: 화면 가운데 팝업에서 **[한국어]**를 선택합니다.
-7. **퀘스트 확인**: 웹에서는 보이지 않던 게임 플레이 퀘스트들이 목록에 전부 체크되어 나타납니다.
-8. **시작 및 수령**:
-   - **[시작]** 버튼을 누르면 가짜 프로세스를 생성해 퀘스트 목표 시간을 채웁니다.
-   - 100%가 완료되면 우측의 **[보상 수령]** 버튼을 눌러 오브(Orbs)와 아이템을 획득합니다.
+```text
+getRunningGames()          → 실제 목록 + 가짜 게임
+getGameForPID(pid)         → 가짜 PID면 가짜 게임 반환
+getVisibleGame()           → 가짜 게임을 우선 반환
+getVisibleRunningGames()   → 목록에 추가
+getCandidateGames()        → 목록에 추가
+getRunningDiscordApplicationIds() → 앱 ID 집합에 추가
+```
 
----
+patch를 끄면 원본 함수를 그대로 되돌립니다. 작업이 끝나면 프로세스 항목을 지우고 `terminal: true` 하트비트를 한 번 보내 진행을 확정합니다.
 
-### 5. 대시보드 조작법 및 단축키
+### 요청 큐(Throttle)
 
-- **UI 숨기기 / 다시 열기**: 키보드 `Shift + .` 또는 `>`
-- **대시보드 접기/펼치기**: 상단 제목 표시줄(헤더) **더블 클릭**
-- **대시보드 위치 이동**: 상단 제목 표시줄을 클릭한 채 **마우스 드래그**
-- **스크립트 강제 중지**: 상단 우측 빨간색 **[중지]** 버튼 클릭
+- 모든 API 호출은 **하나의 큐**를 통과합니다. 동시에 여러 요청을 쏘지 않습니다.
+- 429를 받으면 서버가 준 `retry_after`(없으면 지수 백오프)만큼 기다렸다가 **최대 3회** 재시도합니다.
+- 전역 rate limit(`global: true`)이면 큐 맨 앞으로 되돌려 순서를 지킵니다.
+- 작업 사이에 1~30분 무작위 대기를 넣는 옵션(`randomDelay`)도 있습니다.
 
----
+### 안전 한도
 
-### 6. 소요 시간 및 24시간 갱신 주기 안내
-
-- **퀘스트 진행 소요 시간**:
-  - 동영상 시청 퀘스트는 시작 즉시 수 초 내로 완료됩니다.
-  - 게임 플레이 및 스트리밍 퀘스트는 디스코드 서버 검증 기준으로 인해 약 **15분의 진행 대기 시간**이 소요됩니다.
-- **24시간 리셋 및 갱신 주기**:
-  - 이미 완료한 퀘스트나 수령 완료된 보상은 즉시 다시 진행할 수 없습니다.
-  - 디스코드 퀘스트는 보통 **24시간 주기(일일 리셋)** 또는 공식 이벤트 일정에 따라 순차적으로 갱신됩니다. 목록에 더 이상 진행할 퀘스트가 없다면 다음 24시간 갱신 주기를 기다려 주세요.
-
----
-[맨 위로 이동 (Back to Top)](#디스코드-퀘스트-자동화-완벽-매뉴얼--discord-quests-automation-manual)
----
-
-## 🇺🇸 English Guide (영어 매뉴얼)
-
-### 1. Comparison: Web Browser vs Desktop App
-
-Discord enforces different security sandboxing between browsers and installed native applications.
-
-| Feature | 🌐 Web Browser (Chrome, Safari, Edge) | 💻 Desktop App (macOS / Windows App) |
-| :--- | :--- | :--- |
-| **Supported Quests** | • **Video Watching Quests** (`WATCH_VIDEO`) | • **All Quest Types** (Video + Game Play + Stream) |
-| **Unsupported Quests** | • **Game Play Quests** (Play 15 mins)<br>• **Go Live Streaming** (`STREAM`) | **None (Full Support)** |
-| **Technical Reason** | Web browsers cannot access system-level background processes due to sandbox restrictions. | Native desktop modules (`DiscordNative`) allow injecting spoofed game heartbeats directly to Discord. |
-| **Recommended For** | Users who only want to complete 1-minute video trailers. | Users who need to complete game play requirements (e.g., Firefox, Endfield). |
-
----
-
-### 2. Prerequisite: Unlock Console Pasting (`allow pasting`)
-
-If pasting is blocked with a security warning in the console:
-
-1. Click on the input line next to the `>` sign at the bottom of the **[Console]** tab.
-2. Type the following text:
-   ```text
-   allow pasting
-   ```
-3. Press **Enter**.
-4. Console pasting protection is now unlocked. You can paste using `Cmd + V` (or `Ctrl + V`).
+| 상수 | 값 | 의미 |
+|---|---|---|
+| `MAX_TIME` | 25분 | 작업 1건의 최대 진행 시간 |
+| `MAX_TASK_FAILURES` | 5 | 연속 네트워크 실패 허용 횟수 |
+| `MAX_RETRIES` | 3 | 429 등 일시 오류 재시도 횟수 |
+| `HEARTBEAT_GRACE` | 90초 | 하트비트 무응답 허용 시간 |
+| `PLAY_SESSION_TAIL_MIN` | 2분 | 목표 달성 후 가짜 프로세스를 유지하는 추가 시간 |
 
 ---
 
-### 3. [Web Browser Only] Video Quests Guide
+## 🗂️ 구조
 
-> **Note**: In a web browser, the script will only execute video trailer quests. Game play tasks will be automatically skipped.
+```text
+Auto-accept-Discord-Quests/
+├── Auto-accept Discord quests(korea).js     # 한국어 UI 버전
+├── Auto-accept Discord quests(english).js   # English UI 버전
+└── README.md
+```
 
-1. **Open Discord Web**: Go to [Discord Web](https://discord.com/app) in Chrome/Safari and log in.
-2. **Open DevTools**: Press the shortcut:
-   - macOS: `Option + Command + I`
-   - Windows: `F12` or `Ctrl + Shift + I`
-3. **Switch to Console**: Click on the **[Console]** tab at the top.
-4. **Unlock Pasting**: If pasting is blocked, type `allow pasting` and press Enter.
-5. **Paste Script**: Copy the code inside `Auto-accept Discord quests(english).js` from this repository, paste it into the console, and press **Enter**.
-6. **Choose Language**: Click **[English]** on the startup modal.
-7. **Start**: Review your video tasks and click the green **[START]** button.
+두 파일은 **UI 문구 언어만 다르고 동작은 같습니다.** (약 2,100줄 / 2,900줄)
 
 ---
 
-### 4. [Desktop App Only] All Quests (Game Play & Stream) Guide
+## 🚀 사용법
 
-> **Note**: Required to automate **"Play for 15 minutes"** quests such as Firefox, Endfield, and other native game tasks.
+1. **디스코드 데스크톱 앱**을 실행합니다. (웹 버전 불가)
+2. `Ctrl + Shift + I`로 개발자 도구를 열고 **Console** 탭으로 갑니다.
+3. 붙여넣기가 막혀 있으면 `allow pasting`(한국어: `붙여넣기 허용`)을 입력합니다.
+4. 원하는 언어 파일의 내용을 통째로 복사해 붙여넣고 Enter.
+5. 처음 뜨는 **동의 모달**에서 범위를 확인하고 승인합니다.
+6. 퀘스트 목록에서 진행할 항목을 체크하고 시작합니다. 유형 필터로 원하는 종류만 고를 수 있습니다.
+7. 패널의 로그 콘솔에서 진행 상황을 확인합니다. 중지 버튼을 누르면 패치가 원복됩니다.
 
-#### Step 1: Enable Desktop DevTools (One-time macOS setup)
-1. Press `Cmd + Space`, search for **Terminal**, and launch it.
-2. Paste the command below and press **Enter**:
-   ```bash
-   mkdir -p ~/Library/Application\ Support/discord && echo '{"DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOU_ARE_DOING": true}' > ~/Library/Application\ Support/discord/settings.json
-   ```
-3. **Completely quit (Cmd + Q) and restart the Discord desktop app.**
+### 설정 값 (`CONFIG`)
 
-#### Step 2: Run the Script & Complete All Tasks
-1. **Focus Discord**: Click anywhere inside the Discord application.
-2. **Open Console**: Press `Option + Command + I`.
-3. **Go to Console Tab**: Click the **[Console]** tab.
-4. **Unlock Pasting**: Type `allow pasting` and press Enter if prompted.
-5. **Run Script**: Copy the code inside `Auto-accept Discord quests(english).js` (or `multi-game-presence.js` for multiple active presences), paste it into the console, and hit **Enter**.
-6. **Select Language**: Click **[English]** on the language dialog.
-7. **Verify Quests**: Both Game Play and Video quests will now appear in the list.
-8. **Claim Rewards**:
-   - Click **[START]** to simulate background gameplay sessions.
-   - Once tasks reach 100%, click the **[CLAIM REWARD]** button on each card.
+| 항목 | 기본값 | 설명 |
+|---|---|---|
+| `HIDE_ACTIVITY` | `false` | 퀘스트 진행 중 프로필의 "게임 플레이 중" 표시를 숨길지 |
+| `PLAY_SESSION_TAIL_MIN` | `2` | 목표 달성 후 프로세스 유지 시간(분, 40~100% 무작위) |
+| `MAX_LOG_ITEMS` | `60` | 콘솔에 남길 로그 줄 수 |
 
----
+### 실행 중 옵션
 
-### 5. Controls & Shortcuts
-
-- **Toggle UI Window**: `Shift + .` or `>`
-- **Collapse / Expand Dashboard**: **Double-click** the top header
-- **Move Dashboard**: Click and **drag** the header bar
-- **Force Stop Automation**: Click the red **[STOP]** button in the top right
+| 옵션 | 기본 | 설명 |
+|---|---|---|
+| `autoEnroll` | 켜짐 | 시작 전 자동 수락 |
+| `autoClaim` | 꺼짐 | 완료 후 보상 자동 수령 |
+| `playSound` | 꺼짐 | 완료 알림음 |
+| `randomDelay` | 꺼짐 | 퀘스트 사이 1~30분 무작위 대기 |
 
 ---
 
-### 6. Duration & 24-Hour Reset Cycle
+## ⚠️ 주의
 
-- **Required Time**:
-  - Video quests finish almost immediately within a few seconds.
-  - Game play and streaming tasks take **approximately 15 minutes** of simulated activity due to Discord server-side interval checks.
-- **24-Hour Refresh Cycle**:
-  - Completed quests or claimed rewards cannot be repeated right away.
-  - New quests refresh following Discord's **daily 24-hour reset cycle** or official quest campaign updates. If no quests appear, please wait for the next 24-hour cycle.
+- **계정 제재 위험:** 클라이언트 메모리 조작과 API 자동 호출은 디스코드 이용약관 위반으로 판단될 수 있습니다. 사용은 전적으로 본인 책임입니다.
+- 이 스크립트는 **디스코드 데스크톱 앱 전용**입니다. 내부 모듈 구조가 바뀌면 동작하지 않을 수 있습니다.
+- 일부 퀘스트는 자동화가 불가능합니다(직접 플레이·결제·특정 계정 필요 등). 스크립트는 이런 퀘스트를 목록에서 제외하고 이유를 표시합니다.
+- 보상 지급 여부는 디스코드가 결정합니다. 진행도가 100%가 되어도 수령이 거부될 수 있습니다.
+- 계정 잔액·진행 상황을 서버에 요청하므로, 실행 중에는 네트워크를 끊지 마세요.
+- 실행 중에는 디스코드 창을 닫지 마세요. 닫으면 패치가 풀리고 작업이 중단됩니다.
 
 ---
-[맨 위로 이동 (Back to Top)](#디스코드-퀘스트-자동화-완벽-매뉴얼--discord-quests-automation-manual)
+
+## 📄 라이선스 & 면책
+
+- 저작권은 **비가드(Bigad)** 에게 있습니다. 무단 복제·재배포·수정 후 2차 배포를 금합니다.
+- 이 프로젝트는 **교육 및 연구 목적**으로 제작되었습니다. 사용으로 인한 계정 제재·보상 미지급 등에 대해 제작자는 책임지지 않습니다.
+
+---
+
+<div align="center">
+
+### 🔗 만든 사람
+
+<a href="https://www.youtube.com/@Bigad2007"><img src="https://img.shields.io/badge/YouTube-FF0033?style=for-the-badge&logo=youtube&logoColor=FFFFFF" alt="YouTube" /></a>
+<a href="https://discord.gg/bE5fAxyNWj"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=FFFFFF" alt="Discord" /></a>
+
+<sub>© 2026 <b>Bigad</b> (비가드) · 교육 및 연구 목적</sub>
+
+</div>
+
+<details>
+<summary><b>🇺🇸 English</b></summary>
+
+### Orion — Discord Quest Auto Runner (v4.11.5)
+
+A console script for the **Discord desktop app** that runs selected Discord quests automatically: watch-video, play-on-desktop, stream-on-desktop, and activity achievements.
+
+**How it works** — after a consent modal, it locates the client's internal modules (`QuestStore`, `RunStore`, `API`, `Router`), lists quests, and drops ones that are expired or require manual play. For each selected quest it sends `enroll`, then per type: `video-progress` for videos, or repeated `heartbeat` calls with a stream key for achievements. For game/stream quests it additionally **patches `RunStore`** (`getRunningGames`, `getGameForPID`, `getVisibleGame`, `getVisibleRunningGames`, `getCandidateGames`, `getRunningDiscordApplicationIds`) so a synthetic process looks like a running game. Progress is read back from the heartbeat response; at target it sends a `terminal` heartbeat, removes the fake process, restores the original functions, and optionally claims the reward.
+
+**Safety rails** — all API calls go through one serialized queue with exponential backoff on 429 (max 3 retries), a 25-minute cap per task, a 5-consecutive-failure limit, and a 90-second heartbeat grace period.
+
+**Use** — Discord desktop app only. Open DevTools (`Ctrl+Shift+I`) → Console, type `allow pasting` if blocked, paste the file (Korean or English UI), accept the consent modal, pick quests, start. Closing the client or pressing stop restores the patched functions.
+
+> Educational and research purposes only. Memory patching and automated API calls may violate Discord's Terms of Service and risk account action. Rewards are granted at Discord's discretion.
+
+</details>
